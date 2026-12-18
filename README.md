@@ -1,68 +1,65 @@
-# Professional Hand Tracking System
+# Hand Studio
 
-A real-time, production-style Hand Tracking System built with Python, OpenCV, and MediaPipe. This project demonstrates advanced computer vision techniques for gesture recognition, landmark stabilization, and interactive control.
+Управляйте компьютером жестами, рисуйте поверх окон и переключайте слайды с помощью обычной веб-камеры. Hand Studio распознаёт до двух рук и отслеживает 21 точку на каждой кисти. Обработка выполняется локально.
 
-## 🚀 Features
+**[Скачать HandStudio.exe для Windows x64](https://github.com/sayww/ai-hand-tracking-system/releases/latest/download/HandStudio.exe)** · [Все релизы](https://github.com/sayww/ai-hand-tracking-system/releases) · [Руководство](docs/guide.md)
 
-- **Real-time Tracking**: Detects and tracks 21 hand landmarks for multiple hands.
-- **Gesture Recognition**: Identifies Open Palm, Fist, Pointing, Peace, and Pinch gestures.
-- **Landmark Stabilization**: Smooths landmark jitter using exponential moving average for a premium experience.
-- **Clean UI Overlay**: Minimalist design showing FPS, active gesture, and handedness.
-- **Bonus Interaction**:
-  - **Mouse Control**: Control your cursor using your index finger (Pointing gesture).
-  - **Virtual Drawing**: Draw in mid-air using the Peace gesture.
-  - **Volume Feedback**: Visual cues for volume control during Pinch gestures.
+![Тёмная тема Hand Studio с окном предпросмотра и настройками камеры](docs/HandStudio-Dark.png)
 
-## 🛠️ Tech Stack
+## Как запустить
 
-- **Python**: Core logic.
-- **OpenCV**: Video capture and image processing.
-- **MediaPipe**: State-of-the-art hand tracking models.
-- **PyAutoGUI**: System-level interaction for mouse and volume control.
-- **NumPy**: Numerical transformations and coordinate mapping.
+1. Скачайте **HandStudio.exe** по ссылке выше или выберите этот файл в разделе **Assets** на [странице релиза](https://github.com/sayww/ai-hand-tracking-system/releases/latest). Для готовой версии достаточно одного файла. Устанавливать Python, Git или дополнительные библиотеки не нужно.
+2. Откройте EXE двойным щелчком. Первый запуск может занять несколько секунд. Модель распознавания уже внутри. Для работы с веб-камерой интернет не нужен.
+3. Выберите **Камера**, оставьте номер `0` и нажмите **Запустить**. Если у вас несколько камер, попробуйте `1` или `2`.
+4. Для знакомства откройте **Тренировка**. В игре можно отрабатывать жесты без кликов по рабочему столу. Кнопка **Жесты** показывает движения рук по шагам.
 
-## 📂 Project Structure
+**F8** возвращает в «Обзор» даже из другого окна. **Пауза** приостанавливает команды, но оставляет камеру включённой. Чтобы закончить захват, нажмите **Остановить** или **Esc** в Hand Studio.
 
-```text
-hand_tracking_system/
-├── src/
-│   ├── main.py           # Entry point & interaction logic
-│   ├── tracker.py        # MediaPipe Hands wrapper
-│   ├── recognizer.py     # Gesture analysis logic
-│   ├── performance.py    # Stabilization and smoothing
-│   └── utils.py          # Drawing and calculation helpers
-├── requirements.txt      # Project dependencies
-└── README.md             # Documentation
+Сборка не подписана цифровой подписью. Windows может показать предупреждение. Сверить SHA-256 файла можно с контрольной суммой в описании соответствующего релиза.
+
+## Возможности
+
+| Раздел | Что можно делать |
+|---|---|
+| Обзор | Проверить распознавание рук, открыть видео или подключить поток MJPEG / RTSP с телефона |
+| Рабочий стол | Наводить курсор, нажимать кнопки мыши, перетаскивать, прокручивать и открывать экранную клавиатуру |
+| Художник | Рисовать поверх рабочего стола или на доске, выравнивать фигуры, использовать ластик и неоновую кисть, сохранять PNG |
+| Презентация | Листать слайды взмахами ладони, выделять детали лазерной указкой и оставлять пометки |
+| Мультимедиа | Управлять громкостью и воспроизведением, переключать окна и менять масштаб |
+| Обучение | Записать примеры собственной позы руки и назначить сочетание клавиш |
+| Тренировка | Пройти «Орбиту» из 6 глав и 33 заданий, затем потренировать сохранённые жесты |
+
+![Светлая тема и инструменты рисования Hand Studio](docs/HandStudio-Light.png)
+
+## Первые жесты
+
+По умолчанию ведущая рука правая. В настройках можно поменять руки местами.
+
+- **Клик** — наведите курсор правым указательным пальцем. Сожмите левую ладонь в кулак и раскройте её.
+- **Рисование** — в режиме «Художник» ведите правым указательным пальцем. Раскройте правую ладонь, чтобы закончить линию.
+- **Смена цвета** — покажите слева один палец для следующего цвета или два для предыдущего. Между командами раскройте ладонь.
+- **Очистка рисунка** — нажмите **C** без модификаторов. Клавиша также поступит в активное окно.
+
+## Если камера не открывается
+
+Закройте приложения, которые уже используют вебку. Проверьте номер камеры и разрешение Windows на доступ к камере для классических приложений. На слабом ноутбуке выберите «Эконом» и отключите «Точки и связи». Частота кадров зависит от камеры, освещения и процессора.
+
+Настройки, прогресс и образцы собственных жестов хранятся в `%LOCALAPPDATA%\HandStudio\studio.json`. Для обучения используются координаты точек кисти. Приложение не записывает видео.
+
+## Запуск из исходников
+
+Для разработки нужны Windows x64 и Python 3.11 x64. Скачайте исходники и дважды щёлкните `Start.cmd`. При первом запуске скрипт создаст виртуальное окружение и загрузит зависимости. Также можно воспользоваться PowerShell.
+
+```powershell
+git clone https://github.com/sayww/ai-hand-tracking-system.git
+cd ai-hand-tracking-system
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-## ⚙️ Installation
+Команда `.\.venv\Scripts\python.exe -m unittest -v` запускает тесты. Для отдельной проверки интерфейса используйте `.\.venv\Scripts\python.exe test_window.py --gui`.
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/krishanth7/ai-hand-tracking-system.git
-   cd hand_tracking_system
-   ```
+## О проекте
 
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the application**:
-   ```bash
-   python src/main.py
-   ```
-
-## 🎮 How to Use
-
-- **Show Palm**: Displays "Open Palm".
-- **Make a Fist**: Displays "Fist".
-- **Point Index Finger**: Move the mouse cursor.
-- **Peace Sign (Index + Middle)**: Start drawing on the screen.
-- **Pinch (Thumb + Index)**: Triggers "Pinch" gesture (can be mapped to volume/zoom).
-- **Press 'C'**: Clear the virtual drawing.
-- **Press 'Q'**: Exit the application.
-
-## 📝 Code Quality
-
-This project follows **Object-Oriented Programming (OOP)** principles, with a focus on modularity, readability, and performance. Each component is isolated into its own module for easy maintenance and scalability.
+Hand Studio вырос из [AI Hand Tracking System](https://github.com/krishanth7/ai-hand-tracking-system). [Предыдущая версия этого форка](https://github.com/sayww/ai-hand-tracking-system/tree/a4068498a2179b23bcc0c94a3b29922af1ec5467) сохранена в истории. Для распознавания использована модель MediaPipe Hand Landmarker из исходного репозитория. Захват видео выполняет OpenCV, интерфейс построен на CustomTkinter.
