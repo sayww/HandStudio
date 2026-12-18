@@ -2,13 +2,13 @@
 
 Управляйте компьютером жестами, рисуйте поверх окон и переключайте слайды с помощью обычной веб-камеры. Hand Studio распознаёт до двух рук и отслеживает 21 точку на каждой кисти. Обработка выполняется локально.
 
-**[Скачать HandStudio.exe для Windows x64](https://github.com/sayww/ai-hand-tracking-system/releases/latest/download/HandStudio.exe)** · [Все релизы](https://github.com/sayww/ai-hand-tracking-system/releases) · [Руководство](docs/guide.md)
+**[Скачать HandStudio.exe для Windows x64](https://github.com/sayww/HandStudio/releases/latest/download/HandStudio.exe)** · [Все релизы](https://github.com/sayww/HandStudio/releases) · [Руководство](docs/guide.md)
 
 ![Тёмная тема Hand Studio с окном предпросмотра и настройками камеры](docs/HandStudio-Dark.png)
 
 ## Как запустить
 
-1. Скачайте **HandStudio.exe** по ссылке выше или выберите этот файл в разделе **Assets** на [странице релиза](https://github.com/sayww/ai-hand-tracking-system/releases/latest). Для готовой версии достаточно одного файла. Устанавливать Python, Git или дополнительные библиотеки не нужно.
+1. Скачайте **HandStudio.exe** по ссылке выше или выберите этот файл в разделе **Assets** на [странице релиза](https://github.com/sayww/HandStudio/releases/latest). Для готовой версии достаточно одного файла. Устанавливать Python, Git или дополнительные библиотеки не нужно.
 2. Откройте EXE двойным щелчком. Первый запуск может занять несколько секунд. Модель распознавания уже внутри. Для работы с веб-камерой интернет не нужен.
 3. Выберите **Камера**, оставьте номер `0` и нажмите **Запустить**. Если у вас несколько камер, попробуйте `1` или `2`.
 4. Для знакомства откройте **Тренировка**. В игре можно отрабатывать жесты без кликов по рабочему столу. Кнопка **Жесты** показывает движения рук по шагам.
@@ -51,8 +51,8 @@
 Для разработки нужны Windows x64 и Python 3.11 x64. Скачайте исходники и дважды щёлкните `Start.cmd`. При первом запуске скрипт создаст виртуальное окружение и загрузит зависимости. Также можно воспользоваться PowerShell.
 
 ```powershell
-git clone https://github.com/sayww/ai-hand-tracking-system.git
-cd ai-hand-tracking-system
+git clone https://github.com/sayww/HandStudio.git
+cd HandStudio
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
@@ -62,4 +62,4 @@ py -3.11 -m venv .venv
 
 ## О проекте
 
-Hand Studio вырос из [AI Hand Tracking System](https://github.com/krishanth7/ai-hand-tracking-system). [Предыдущая версия этого форка](https://github.com/sayww/ai-hand-tracking-system/tree/a4068498a2179b23bcc0c94a3b29922af1ec5467) сохранена в истории. Для распознавания использована модель MediaPipe Hand Landmarker из исходного репозитория. Захват видео выполняет OpenCV, интерфейс построен на CustomTkinter.
+Hand Studio вырос из [AI Hand Tracking System](https://github.com/krishanth7/ai-hand-tracking-system). [Предыдущая версия проекта](https://github.com/sayww/HandStudio/tree/a4068498a2179b23bcc0c94a3b29922af1ec5467) сохранена в истории. Для распознавания использована модель MediaPipe Hand Landmarker из исходного репозитория. Захват видео выполняет OpenCV, интерфейс построен на CustomTkinter.

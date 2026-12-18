@@ -1,6 +1,6 @@
 # Руководство Hand Studio
 
-Локальное приложение для Windows x64 и Python 3.11. Переработка [sayww/ai-hand-tracking-system](https://github.com/sayww/ai-hand-tracking-system/tree/a4068498a2179b23bcc0c94a3b29922af1ec5467). Файл hand_landmarker.task взят из этого репозитория. Приложение использует MediaPipe Hand Landmarker в режиме VIDEO и OpenCV.
+Локальное приложение для Windows x64 и Python 3.11. Переработка [sayww/HandStudio](https://github.com/sayww/HandStudio/tree/a4068498a2179b23bcc0c94a3b29922af1ec5467). Файл hand_landmarker.task взят из этого репозитория. Приложение использует MediaPipe Hand Landmarker в режиме VIDEO и OpenCV.
 
 ## Презентация на ноутбуке
 
